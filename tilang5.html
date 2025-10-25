@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sistem Informasi Surat Tilang Elektronik</title>
+  <style>
+    :root{
+      --blue:#0b6edb;
+      --blue-dark:#0a57b0;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --surface:#f6f9fc;
+      --success:#1f8a4d;
+      --danger:#e04b4b;
+      --shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --radius:10px;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body{
+      margin:0;
+      background:linear-gradient(180deg, #f3f7fb 0%, #eef4fb 100%);
+      color:#102a43;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+
+    header {
+      width:100%;
+      background-color: #0056b3;
+      color: white;
+      text-align: center;
+      padding: 24px 12px;
+      font-size: 1.8em;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    main {
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:100%;
+      padding:28px 12px;
+    }
+
+    .card {
+      width:100%;
+      max-width:720px;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+
+    h1 {
+      margin:0 0 8px 0;
+      font-size:20px;
+      color:var(--blue-dark);
+      display:flex;
+      align-items:center;
+      gap:10px;
+      justify-content:center;
+    }
+
+    .sub {
+      color:var(--muted);
+      margin:0 0 18px 0;
+      font-size:13px;
+      text-align:center;
+    }
+
+    form .row {
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      margin-bottom:12px;
+      flex-wrap:wrap;
+    }
+
+    label {
+      display:block;
+      font-weight:600;
+      font-size:13px;
+      color:#223;
+      margin-bottom:6px;
+    }
+
+    input[type="text"], input[type="date"]{
+      width:100%;
+      padding:10px 12px;
+      border:1px solid #d6e1f2;
+      border-radius:8px;
+      background:#fbfdff;
+      box-sizing:border-box;
+      font-size:14px;
+      outline:none;
+    }
+    input::placeholder{ color:#9aa7bf; }
+
+    .col { flex:1 1 220px; min-width:220px; }
+
+    .btn {
+      display:inline-block;
+      background:var(--blue);
+      color:white;
+      border:none;
+      padding:12px 18px;
+      border-radius:8px;
+      font-weight:700;
+      cursor:pointer;
+      font-size:15px;
+      width:100%;
+      box-shadow: 0 4px 10px rgba(11,110,219,0.18);
+    }
+    .btn:active{ transform:translateY(1px); }
+    .btn.secondary {
+      background:transparent;
+      color:var(--blue);
+      border:1px solid #d9e9ff;
+      box-shadow:none;
+      font-weight:700;
+    }
+
+    /* Result box */
+    .result {
+      margin-top:18px;
+      border-left:6px solid var(--blue);
+      background:linear-gradient(180deg,#f8fbff, #f6f9fc);
+      padding:14px 16px;
+      border-radius:8px;
+      display:none;
+    }
+
+    .result h3 {
+      margin:0 0 8px 0;
+      font-size:15px;
+      color:#134a8a;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    /* .fields {
+      display:grid;
+      grid-template-columns: 155px 1fr;
+      gap:6px 14px;
+      align-items:start;
+      margin-top:6px;
+      font-size:14px;
+    }
+
+    .fields .label {
+      color:var(--muted);
+      font-weight:600;
+      font-size:13px;
+    }
+
+    .fields .value {
+      color:#07203a;
+      font-weight:600;
+    } */
+    .fields {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    }
+
+    .fields .row-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    }
+
+    .fields .label {
+    min-width: 150px;
+    font-weight: 600;
+    color: var(--muted);
+    }
+
+    .fields .separator {
+    flex: 0 0 10px;
+    }
+
+    .fields .value {
+    flex: 1;
+    font-weight: 600;
+    color: #07203a;
+    }
+    .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    vertical-align: middle;
+    font-weight: 600;
+    }
+
+    .status .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+    transform: translateY(1px);
+    }
+    .status .unpaid { background:var(--danger); }
+    .status .paid { background:var(--success); }
+
+    .pay-wrap { margin-top:14px; display:flex; gap:8px; }
+    .pay-btn {
+      background:var(--success);
+      color:white;
+      border:none;
+      padding:10px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:700;
+      flex:1;
+    }
+
+    .pay-btn:active{ transform:translateY(1px); }
+
+    .muted { color:var(--muted); font-size:13px; }
+
+    /* modal */
+    .modal-backdrop {
+      position:fixed;
+      inset:0;
+      background:rgba(7,12,20,0.45);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:9999;
+      display:none;
+    }
+    .modal {
+      background:white;
+      padding:18px;
+      border-radius:10px;
+      width:420px;
+      box-shadow: 0 10px 30px rgba(3,7,18,0.25);
+    }
+    .modal h4 { margin:0 0 8px 0; color:#09223a; }
+    .modal p { margin:0 0 12px 0; color:var(--muted); font-size:14px; }
+    .modal .actions { display:flex; gap:8px; justify-content:flex-end; margin-top:8px; }
+    .small { font-size:13px; }
+
+    @media (max-width:560px){
+      .card{ padding:16px; }
+      .fields { grid-template-columns: 1fr; }
+      .col { min-width:100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header utama -->
+  <header>
+    SISTEM INFORMASI SURAT TILANG ELEKTRONIK
+  </header>
+
+  <!-- Konten utama -->
+  <main>
+    <div class="card" role="main" aria-labelledby="title">
+      <h1 id="title">Sistem Informasi Surat E-Tilang</h1>
+      <p class="sub">Masukkan nomor tiket atau nomor polisi untuk melihat detail tilang dan opsi pembayaran.</p>
+
+      <form id="searchForm" onsubmit="return false;" autocomplete="off" aria-describedby="hint">
+        <div class="row">
+          <div class="col">
+            <label for="ticket">Nomor Tiket Tilang</label>
+            <input id="ticket" name="ticket" type="text" placeholder="Masukkan nomor tiket, misal: TIL-2025-A00001" />
+          </div>
+          <div class="col">
+            <label for="plate">Nomor Polisi Kendaraan</label>
+            <input id="plate" name="plate" type="text" placeholder="Contoh: B 1234 DRC" />
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:6px;">
+          <div style="flex:0 0 200px;">
+            <button id="searchBtn" class="btn" type="button">Cari Data Tilang</button>
+          </div>
+          <div style="flex:1;">
+            <button id="resetBtn" class="btn secondary" type="button">Reset</button>
+          </div>
+        </div>
+
+        <!-- <div id="hint" class="muted" style="margin-top:10px;">Contoh data demo: tiket <strong>ET-2025-00341</strong> &nbsp; / &nbsp; polisi <strong>BG 1234 AR</strong></div> -->
+      </form>
+
+      <!-- hasil -->
+      <section id="result" class="result" aria-live="polite" aria-hidden="true">
+        <h3>📄 Hasil Pencarian:</h3>
+        <div class="fields" id="fieldsGrid">
+            <div class="row-line"><div class="label">Nomor Tiket</div><div class="separator">:</div><div class="value" id="res_ticket">-</div></div>
+            <div class="row-line"><div class="label">Nama Pelanggar</div><div class="separator">:</div><div class="value" id="res_name">-</div></div>
+            <div class="row-line"><div class="label">Nomor Polisi</div><div class="separator">:</div><div class="value" id="res_plate">-</div></div>
+            <div class="row-line"><div class="label">Jenis Pelanggaran</div><div class="separator">:</div><div class="value" id="res_type">-</div></div>
+            <div class="row-line"><div class="label">Lokasi</div><div class="separator">:</div><div class="value" id="res_loc">-</div></div>
+            <div class="row-line"><div class="label">Denda</div><div class="separator">:</div><div class="value" id="res_fine">-</div></div>
+            <div class="row-line"><div class="label">Status</div><div class="separator">:</div><div class="value status"><span id="res_statusDot" class="dot unpaid"></span><span id="res_statusText">-</span></div></div>
+        </div>
+
+        <div class="pay-wrap" id="payWrap" style="display:none;">
+          <button id="payNow" class="pay-btn" type="button">Bayar Sekarang</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- modal pembayaran -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <h4>Bayar Denda Tilang</h4>
+      <p id="modalText">Konfirmasi pembayaran denda. Metode pembayaran demo: <strong>QRIS / Mobile Banking</strong>.</p>
+
+      <div style="display:flex; gap:8px; align-items:center;">
+        <div style="flex:1;">
+          <div class="small" style="color:var(--muted); margin-bottom:6px;">Jumlah yang harus dibayar</div>
+          <div style="font-weight:800; font-size:18px;" id="modalAmount">Rp 0</div>
+        </div>
+        <div style="flex:0 0 120px;">
+          <img alt="qrcode" src="data:image/svg+xml;utf8,
+          <svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='%23eef6ff' rx='6'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='10' fill='%230b6edb'>QR</text></svg>"
+          style="width:64px;height:64px;border-radius:8px;border:1px solid #e6f0ff;padding:6px;background:white;" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="cancelPay" class="btn secondary" type="button">Batal</button>
+        <button id="confirmPay" class="btn" type="button">Konfirmasi Bayar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dummy database (demo)
+    const DB = [
+      {
+        ticket: "TIL-2025-A00001",
+        plate: "B 1234 DRC",
+        name: "Alvin Bin Saufan",
+        type: "Menggunakan Jalur Busway",
+        location: "Jl. Sudirman No.45, Palembang",
+        fine:  250000,
+        status: "Belum Dibayar"
+      },
+    ];
+
+    const $ = id => document.getElementById(id);
+    const formatRupiah = (n) => 'Rp ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+    const form = $('searchForm');
+    const ticketInput = $('ticket');
+    const plateInput = $('plate');
+    const searchBtn = $('searchBtn');
+    const resetBtn = $('resetBtn');
+    const resultSection = $('result');
+    const payWrap = $('payWrap');
+    const res_ticket = $('res_ticket');
+    const res_name = $('res_name');
+    const res_plate = $('res_plate');
+    const res_type = $('res_type');
+    const res_loc = $('res_loc');
+    const res_fine = $('res_fine');
+    const res_statusText = $('res_statusText');
+    const res_statusDot = $('res_statusDot');
+
+    const modalBackdrop = $('modalBackdrop');
+    const modalAmount = $('modalAmount');
+    const cancelPay = $('cancelPay');
+    const confirmPay = $('confirmPay');
+    const payNow = $('payNow');
+
+    function findRecord(ticket, plate){
+      ticket = ticket?.trim().toUpperCase();
+      plate = plate?.trim().toUpperCase();
+      let rec = null;
+      if(ticket){ rec = DB.find(r => r.ticket.toUpperCase() === ticket); }
+      if(!rec && plate){ rec = DB.find(r => r.plate.toUpperCase() === plate); }
+      return rec || null;
+    }
+
+    function showResult(record){
+      if(!record) return;
+      res_ticket.textContent = record.ticket;
+      res_name.textContent = record.name;
+      res_plate.textContent = record.plate;
+      res_type.textContent = record.type;
+      res_loc.textContent = record.location;
+      res_fine.textContent = formatRupiah(record.fine);
+      res_statusText.textContent = record.status;
+      if(record.status.toLowerCase().includes('belum')){
+        res_statusDot.className = 'dot unpaid';
+        payWrap.style.display = 'flex';
+      } else {
+        res_statusDot.className = 'dot paid';
+        payWrap.style.display = 'none';
+      }
+      resultSection.style.display = 'block';
+      resultSection.setAttribute('aria-hidden','false');
+    }
+
+    function hideResult(){
+      resultSection.style.display = 'none';
+      resultSection.setAttribute('aria-hidden','true');
+    }
+
+    searchBtn.addEventListener('click', () => {
+      const t = ticketInput.value;
+      const p = plateInput.value;
+      if(!t && !p){
+        alert('Masukkan nomor tiket atau nomor polisi untuk mencari.');
+        return;
+      }
+      const rec = findRecord(t, p);
+      if(rec){ showResult(rec); }
+      else { hideResult(); alert('Data tidak ditemukan. Pastikan nomor tiket / nomor polisi benar.'); }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      ticketInput.value = '';
+      plateInput.value = '';
+      hideResult();
+    });
+
+    payNow.addEventListener('click', () => {
+      const amountText = res_fine.textContent || 'Rp 0';
+      modalAmount.textContent = amountText;
+      modalBackdrop.style.display = 'flex';
+      modalBackdrop.setAttribute('aria-hidden','false');
+    });
+
+    cancelPay.addEventListener('click', () => {
+      modalBackdrop.style.display = 'none';
+      modalBackdrop.setAttribute('aria-hidden','true');
+    });
+
+    confirmPay.addEventListener('click', () => {
+      const currentTicket = res_ticket.textContent;
+      const rec = DB.find(r => r.ticket === currentTicket);
+      if(rec){
+        rec.status = 'LUNAS';
+        res_statusText.textContent = rec.status;
+        res_statusDot.className = 'dot paid';
+        payWrap.style.display = 'none';
+      }
+      modalBackdrop.style.display = 'none';
+      modalBackdrop.setAttribute('aria-hidden','true');
+      setTimeout(() => alert('Pembayaran berhasil. Status telah diperbarui menjadi LUNAS.'), 150);
+    });
+  </script>
+</body>
+</html>
